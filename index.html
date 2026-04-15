@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GAURAV & DAMINI | Eternal Love | Floating Hearts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700;800&family=Montserrat:wght@100;200;300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: none;
+    }
+
+    body {
+      background: #1e1a2f;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      color: #f5eef8;
+    }
+
+    :root {
+      --lavender: #b8a9c9;
+      --lavender-light: #d4c5e3;
+      --dusty-rose: #d9a7b0;
+      --dusty-rose-light: #f0c4cb;
+      --deep-lavender: #2d2640;
+      --cream: #fdf8f5;
+      --card-bg: rgba(45, 38, 64, 0.85);
+      --border-glow: rgba(184, 169, 201, 0.5);
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      color: var(--lavender-light);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px rgba(184, 169, 201, 0.4);
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--dusty-rose), var(--lavender), var(--dusty-rose), transparent);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+      animation: expandWidth 0.8s ease 0.3s forwards;
+      transform: scaleX(0);
+      transform-origin: center;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes expandWidth {
+      to { transform: scaleX(1); }
+    }
+
+    .flip-front h3, .flip-back h4 {
+      font-family: 'Great Vibes', cursive;
+      letter-spacing: 1px;
+      text-shadow: 0 0 4px rgba(0,0,0,0.3);
+    }
+    .flip-front .event-short-date {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      color: var(--dusty-rose-light);
+    }
+    .invitation-card h2 {
+      font-family: 'Great Vibes', cursive;
+      text-shadow: 0 0 6px rgba(217, 167, 176, 0.5);
+      letter-spacing: 2px;
+    }
+    .romantic-names {
+      text-shadow: 0 0 15px rgba(217, 167, 176, 0.6);
+    }
+    .sub-line {
+      letter-spacing: 4px;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    .whatsapp-btn, .music-float, .floating-bless {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .whatsapp-btn:hover, .music-float:hover, .floating-bless:hover {
+      letter-spacing: 0.5px;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--dusty-rose);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.08s ease;
+      box-shadow: 0 0 8px var(--dusty-rose);
+    }
+    .cursor-ring {
+      width: 48px;
+      height: 48px;
+      border: 1.5px solid var(--lavender);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      backdrop-filter: blur(4px);
+    }
+    .bg-slider {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .bg-slider img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      filter: brightness(0.5) blur(1px);
+    }
+    .bg-slider img.active { opacity: 1; }
+    .overlay-dark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(30,26,47,0.5) 0%, rgba(30,26,47,0.85) 100%);
+      z-index: -1;
+    }
+    
+    /* Heart Canvas - only transparent hearts */
+    #heart-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+    
+    .content { position: relative; z-index: 10; }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .glass-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(16px);
+      padding: 3rem 4rem;
+      border-radius: 64px;
+      border: 1px solid var(--lavender);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: 0.3s;
+    }
+    .romantic-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      background: linear-gradient(135deg, var(--cream), var(--dusty-rose), var(--lavender-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 4px;
+    }
+    .sub-line {
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--lavender-light);
+      font-weight: 300;
+    }
+    .date-chip {
+      margin-top: 2rem;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      border: 1px solid var(--lavender);
+      color: var(--lavender-light);
+      font-size: 0.9rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .invitation-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #2d2640, #1e1a2f);
+      border-radius: 64px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px solid var(--lavender);
+      transition: 0.3s;
+    }
+    .invitation-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--dusty-rose);
+      box-shadow: 0 0 30px var(--border-glow);
+    }
+    .events-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .flip-event-card {
+      background: transparent;
+      width: 300px;
+      height: 400px;
+      cursor: pointer;
+      perspective: 1200px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 28px;
+    }
+    .flip-event-card.rotate-card .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 28px;
+      padding: 2rem 1rem;
+      background: linear-gradient(145deg, #2d2640, #1e1a2f);
+      border: 1px solid var(--lavender);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .flip-front i {
+      font-size: 3.5rem;
+      color: var(--dusty-rose);
+      margin-bottom: 1.2rem;
+    }
+    .flip-front h3 {
+      font-size: 1.8rem;
+      font-family: 'Great Vibes', cursive;
+      margin-bottom: 0.5rem;
+      color: var(--lavender-light);
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .flip-back i {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      color: var(--dusty-rose);
+    }
+    .flip-back h4 {
+      font-size: 1.3rem;
+      font-family: 'Great Vibes', cursive;
+      color: var(--lavender-light);
+      margin-bottom: 0.5rem;
+    }
+    .gallery-carousel {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 2px solid var(--lavender);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+      background: #1e1a2f;
+    }
+    .carousel-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: none;
+      border-radius: 28px;
+    }
+    .carousel-image.active {
+      display: block;
+      animation: fadeSlideUp 0.8s ease forwards;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(184, 169, 201, 0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--lavender);
+    }
+    .carousel-dot.active {
+      background: var(--dusty-rose);
+      transform: scale(1.3);
+    }
+
+    /* Video Section */
+    .video-wrapper {
+      max-width: 848px;
+      margin: 0 auto;
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid var(--lavender);
+      background: #000;
+      aspect-ratio: 848 / 478;
+    }
+    .video-blur-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      border-radius: 40px;
+      overflow: hidden;
+    }
+    .video-blur-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.3s ease;
+      filter: blur(24px);
+    }
+    .video-blur-container:hover video {
+      filter: blur(0);
+    }
+    .reveal-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: var(--lavender-light);
+      border: 1px solid var(--lavender);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      font-family: monospace;
+    }
+    .video-blur-container:hover .reveal-hint {
+      opacity: 0;
+    }
+    .address-box {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid var(--lavender);
+    }
+    .google-map iframe {
+      border-radius: 32px;
+      margin-top: 1.5rem;
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+    .whatsapp-rsvp {
+      max-width: 650px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 48px;
+      border: 1px solid var(--lavender);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: #1e1a2f;
+      border: 1px solid var(--lavender);
+      border-radius: 60px;
+      color: var(--cream);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--dusty-rose);
+      box-shadow: 0 0 8px var(--border-glow);
+    }
+    textarea {
+      border-radius: 30px;
+      min-height: 90px;
+    }
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      padding: 0.9rem;
+      border-radius: 60px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.02);
+      filter: brightness(1.05);
+    }
+    .music-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      z-index: 99;
+      border: 1px solid var(--lavender);
+      color: var(--lavender-light);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .music-float:hover { border-color: var(--dusty-rose); }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--lavender);
+      font-size: 0.9rem;
+    }
+    .developer-credit {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.7rem;
+      background: rgba(0, 0, 0, 0.5);
+      color: #aaa;
+    }
+    .floating-bless {
+      position: fixed;
+      bottom: 100px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      border: 1px solid var(--lavender);
+      z-index: 99;
+      color: var(--lavender-light);
+      font-size: 0.8rem;
+    }
+    .nav-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(184, 169, 201, 0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--lavender);
+    }
+    .nav-dot:hover, .nav-dot.active {
+      background: var(--dusty-rose);
+      transform: scale(1.4);
+    }
+    @media (max-width: 768px) {
+      .container { padding: 2rem 1rem; }
+      .glass-card { padding: 1.8rem; }
+      .flip-event-card { width: 260px; height: 360px; }
+      .section-title { font-size: 2.5rem; }
+    }
+    .autoplay-hint {
+      position: fixed;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 10px 24px;
+      border-radius: 60px;
+      color: var(--dusty-rose);
+      font-size: 0.9rem;
+      z-index: 10001;
+      border: 1px solid var(--lavender);
+      white-space: nowrap;
+      pointer-events: none;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-slider">
+  <img src="imges/bg1.jpg" class="active" alt="luxury wedding">
+  <img src="imges/bg2.jpg" alt="golden decor">
+  <img src="imges/bg3.jpg" alt="romantic couple">
+  <img src="imges/bg4.jpg" alt="wedding hands">
+  <img src="imges/bg2.jpg" alt="rose gold">
+</div>
+<div class="overlay-dark"></div>
+
+<!-- Heart Canvas - only floating transparent hearts -->
+<canvas id="heart-canvas"></canvas>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="nav-dots">
+  <div class="nav-dot" data-section="home"></div>
+  <div class="nav-dot" data-section="invitation"></div>
+  <div class="nav-dot" data-section="events"></div>
+  <div class="nav-dot" data-section="gallery"></div>
+  <div class="nav-dot" data-section="video"></div>
+  <div class="nav-dot" data-section="address"></div>
+  <div class="nav-dot" data-section="rsvp"></div>
+</div>
+<div class="content">
+  <section id="home" class="hero">
+    <div class="glass-card">
+      <div class="romantic-names">Gaurav <i class="fas fa-heart" style="color: var(--dusty-rose); font-size: 0.8em;"></i> Damini</div>
+      <p class="sub-line">Two Souls. One Destiny. Eternal Love.</p>
+      <div class="date-chip"><i class="fas fa-calendar-alt"></i> 29th April 2026 | Shirpur, India</div>
+    </div>
+  </section>
+  <div class="container">
+    <section id="invitation">
+      <h2 class="section-title">The Royal Invitation</h2>
+      <div class="invitation-card">
+        <i class="fas fa-crown" style="font-size: 2.5rem; color: var(--dusty-rose);"></i>
+        <p style="margin: 1rem 0;">With blessings from our families, we invite you to witness the sacred union of</p>
+        <h2 style="font-size: 2.5rem; font-family: 'Great Vibes', cursive;">Gaurav & Damini</h2>
+        <p>on 29th April 2026 at Shri Vitthal Lawns Shirpur. Your presence makes our celebration complete.</p>
+        <div style="margin-top: 1rem;"><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i></div>
+      </div>
+    </section>
+    <section id="events">
+      <h2 class="section-title">Sacred Celebrations</h2>
+      <div class="events-grid">
+        <div class="flip-event-card"><div class="flip-inner"><div class="flip-front"><i class="fas fa-palette"></i><h3>Mehendi</h3><div class="event-short-date">27 April 2026 | 7:00 PM</div></div><div class="flip-back"><i class="fas fa-map-marker-alt"></i><h4>📍 Venue</h4><p>Patil Wada , Asoda, Maharashtra</p><p class="address-detail">✨ Traditional Mehendi with folk music ✨</p></div></div></div>
+        <div class="flip-event-card"><div class="flip-inner"><div class="flip-front"><i class="fas fa-seedling"></i><h3>Haldi</h3><div class="event-short-date">28 April 2026 | 5:00 PM</div></div><div class="flip-back"><i class="fas fa-map-marker-alt"></i><h4>📍 Venue</h4><p>Shri Zenduji Maharaj Samadhi Near Khanderao Mandir, Asoda</p><p class="address-detail">💛 Auspicious Haldi ceremony 💛</p></div></div></div>
+        <div class="flip-event-card"><div class="flip-inner"><div class="flip-front"><i class="fas fa-ring"></i><h3>Wedding</h3><div class="event-short-date">29 April 2026 | 12:24 PM</div></div><div class="flip-back"><i class="fas fa-map-marker-alt"></i><h4>📍 Venue</h4><p>Shri Vitthal Lawns, Shahada Road, Shirpur</p><p class="address-detail">💒 Sacred wedding rituals 💒</p></div></div></div>
+      </div>
+    </section>
+    <section id="gallery">
+      <h2 class="section-title">Moments of Love</h2>
+      <div class="gallery-carousel">
+        <img class="carousel-image" src="imges/gallery1.jpg" alt="couple photo 1">
+        <img class="carousel-image" src="imges/gallery2.jpg" alt="couple photo 2">
+        <img class="carousel-image" src="imges/gallery3.jpg" alt="couple photo 3">
+        <img class="carousel-image" src="imges/gallery4.jpg" alt="couple photo 4">
+        <img class="carousel-image" src="imges/gallery5.jpg" alt="couple photo 5">
+        <img class="carousel-image" src="imges/gallery6.jpg" alt="couple photo 6">
+        <img class="carousel-image" src="imges/gallery7.jpg" alt="couple photo 7">
+        <img class="carousel-image" src="imges/gallery8.jpg" alt="couple photo 8">
+        <img class="carousel-image" src="imges/gallery9.jpg" alt="couple photo 9">
+        <img class="carousel-image" src="imges/gallery10.jpg" alt="couple photo 10">
+        <img class="carousel-image" src="imges/gallery11.jpg" alt="couple photo 11">
+      </div>
+      <div class="carousel-dots"></div>
+    </section>
+    <section id="video">
+      <h2 class="section-title">Cinematic Trailer</h2>
+      <div class="video-wrapper">
+        <div class="video-blur-container" id="videoBlurContainer">
+          <video id="weddingVideo" controls preload="metadata">
+            <source src="videos/wedding.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="reveal-hint"><i class="fas fa-eye"></i> Hover to reveal (tap on mobile)</div>
+        </div>
+      </div>
+    </section>
+    <section id="address">
+      <h2 class="section-title">Wedding Venue</h2>
+      <div class="address-box">
+        <i class="fas fa-map-marker-alt" style="font-size: 1.8rem; color: var(--dusty-rose);"></i>
+        <h3>Shri Vitthal Lawns</h3>
+        <p>Shahada Road, Shirpur - 425405, Maharashtra, India</p>
+        <div class="google-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.763376552631!2d74.86359947526577!3d21.35982668037369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdf31fb96f240b3%3A0xd59a896f1898251b!2sShri%20Vitthal%20Lawns!5e0!3m2!1sen!2sin!4v1775922053760!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+    <section id="rsvp">
+      <h2 class="section-title">Send Your Blessings</h2>
+      <div class="whatsapp-rsvp">
+        <p style="text-align:center; margin-bottom:1rem;"><i class="fab fa-whatsapp" style="color:#25D366; font-size:1.8rem;"></i> Your message reaches <strong>Gaurav & Damini's family</strong> directly</p>
+        <div><input type="text" id="guestFullName" placeholder="Your Full Name *" required></div>
+        <div>
+          <select id="attendOption">
+            <option value="Attending with joy 🎉">Attending with joy 🎉</option>
+            <option value="Not able to attend but blessings 💌">Not able to attend but blessings 💌</option>
+            <option value="Attending with family 👨‍👩‍👧">Attending with family 👨‍👩‍👧</option>
+            <option value="Will join virtually ✨">Will join virtually ✨</option>
+          </select>
+        </div>
+        <div><textarea id="wishesMsg" placeholder="Write your heartfelt wishes... (optional)"></textarea></div>
+        <div class="whatsapp-btn" id="sendWABtn"><i class="fab fa-whatsapp fa-lg"></i> Send Blessings on WhatsApp</div>
+        <div id="statusResponse" style="margin-top:1rem; text-align:center; font-weight:500;"></div>
+      </div>
+    </section>
+  </div>
+  <footer><i class="fas fa-infinity"></i> GAURAV ♡ DAMINI - Together Forever | 29th April 2026</footer>
+  <div class="developer-credit">Developed with <i class="fas fa-heart"></i> by <strong>Raje Abhaysingh Jadhavrao</strong></div>
+</div>
+<div class="music-float" id="musicToggleBtn"><i class="fas fa-music"></i> <span id="musicText">Melody ♪</span></div>
+<audio id="bgAudio" loop preload="auto" autoplay>
+  <source src="audio/wedding-song.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+<script>
+  (function() {
+    // ------------------------------
+    // ONLY FLOATING TRANSPARENT HEARTS - Theme: Dusty Rose & Lavender
+    // ------------------------------
+    const canvas = document.getElementById('heart-canvas');
+    let ctx = canvas.getContext('2d');
+    let width, height;
+    let hearts = [];
+    const HEART_COUNT = 80; // many floating hearts
+    
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    
+    class FloatingHeart {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        // heart size between 8px and 28px
+        this.size = Math.random() * 20 + 8;
+        // opacity: very transparent 0.08 to 0.35
+        this.opacity = Math.random() * 0.3 + 0.08;
+        // color: rose gold (hue 330-360) or lavender (hue 260-290)
+        const isRose = Math.random() > 0.4;
+        this.hue = isRose ? 330 + Math.random() * 30 : 260 + Math.random() * 25;
+        this.saturation = 70 + Math.random() * 20;
+        this.lightness = 65 + Math.random() * 20;
+        // movement
+        this.speedY = Math.random() * 0.3 + 0.15;
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.01;
+        this.wave = Math.random() * Math.PI * 2;
+        this.waveSpeed = 0.008 + Math.random() * 0.015;
+      }
+      
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.wave) * 0.2;
+        this.wave += this.waveSpeed;
+        this.rotation += this.rotSpeed;
+        
+        // wrap around
+        if (this.y > height + 60) {
+          this.y = -60;
+          this.x = Math.random() * width;
+        }
+        if (this.x < -60) this.x = width + 60;
+        if (this.x > width + 60) this.x = -60;
+        
+        // subtle opacity drift
+        this.opacity += (Math.random() - 0.5) * 0.008;
+        this.opacity = Math.min(0.4, Math.max(0.05, this.opacity));
+      }
+      
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.beginPath();
+        const s = this.size;
+        // draw heart shape using cubic bezier
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s * 0.5, -s * 0.2, -s * 0.8, s * 0.4, 0, s * 0.9);
+        ctx.bezierCurveTo(s * 0.8, s * 0.4, s * 0.5, -s * 0.2, 0, s * 0.35);
+        ctx.closePath();
+        ctx.fillStyle = `hsla(${this.hue}, ${this.saturation}%, ${this.lightness}%, ${this.opacity})`;
+        ctx.fill();
+        // optional soft glow effect
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      }
+    }
+    
+    function initHearts() {
+      hearts = [];
+      for (let i = 0; i < HEART_COUNT; i++) {
+        hearts.push(new FloatingHeart());
+      }
+    }
+    
+    function animateHearts() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      for (let h of hearts) {
+        h.update();
+        h.draw();
+      }
+      requestAnimationFrame(animateHearts);
+    }
+    
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initHearts(); // reposition hearts on resize
+    });
+    
+    resizeCanvas();
+    initHearts();
+    animateHearts();
+  })();
+
+  // ------------------------------
+  // REST OF SITE FUNCTIONALITY (Carousel, Music, WhatsApp, etc.)
+  // ------------------------------
+  
+  // Photo Carousel
+  const images = document.querySelectorAll('.carousel-image');
+  const dotsContainer = document.querySelector('.carousel-dots');
+  let currentIndex = 0;
+  let autoInterval;
+  images.forEach((_, idx) => {
+    const dot = document.createElement('div');
+    dot.classList.add('carousel-dot');
+    if (idx === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => showImage(idx));
+    dotsContainer.appendChild(dot);
+  });
+  function showImage(index) {
+    if (index === currentIndex) return;
+    images[currentIndex].classList.remove('active');
+    images[index].classList.add('active');
+    document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+      if (i === index) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+    currentIndex = index;
+    resetAutoPlay();
+  }
+  function nextImage() {
+    let next = (currentIndex + 1) % images.length;
+    showImage(next);
+  }
+  function resetAutoPlay() {
+    if (autoInterval) clearInterval(autoInterval);
+    autoInterval = setInterval(nextImage, 4000);
+  }
+  if (images.length) {
+    images[0].classList.add('active');
+    resetAutoPlay();
+  }
+
+  // Music
+  const audio = document.getElementById('bgAudio');
+  const musicBtn = document.getElementById('musicToggleBtn');
+  const musicSpan = document.getElementById('musicText');
+  let isPlaying = false;
+  const hintDiv = document.createElement('div');
+  hintDiv.className = 'autoplay-hint';
+  hintDiv.innerText = '🎵 Tap anywhere to start the music 🎵';
+  hintDiv.style.opacity = '0';
+  document.body.appendChild(hintDiv);
+  function playMusic() {
+    if (isPlaying) return;
+    audio.play().then(() => {
+      isPlaying = true;
+      musicSpan.innerText = "Melody ♪";
+      musicBtn.innerHTML = '<i class="fas fa-pause"></i> <span id="musicText">Melody ♪</span>';
+      hintDiv.style.opacity = '0';
+      setTimeout(() => hintDiv.remove(), 500);
+    }).catch(e => console.log("Autoplay blocked"));
+  }
+  audio.play().then(() => {
+    isPlaying = true;
+    musicSpan.innerText = "Melody ♪";
+    musicBtn.innerHTML = '<i class="fas fa-pause"></i> <span id="musicText">Melody ♪</span>';
+    hintDiv.remove();
+  }).catch(() => {
+    hintDiv.style.opacity = '1';
+    const startOnInteraction = () => {
+      playMusic();
+      document.removeEventListener('click', startOnInteraction);
+      document.removeEventListener('touchstart', startOnInteraction);
+    };
+    document.addEventListener('click', startOnInteraction);
+    document.addEventListener('touchstart', startOnInteraction);
+  });
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isPlaying) {
+      audio.pause();
+      isPlaying = false;
+      musicSpan.innerText = "Play Melody";
+      musicBtn.innerHTML = '<i class="fas fa-music"></i> <span id="musicText">Play Melody</span>';
+    } else {
+      playMusic();
+    }
+  });
+
+  // Custom cursor
+  const cursorDot = document.querySelector('.cursor-dot');
+  const cursorRing = document.querySelector('.cursor-ring');
+  document.addEventListener('mousemove', (e) => {
+    cursorDot.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+    cursorRing.style.transform = `translate(${e.clientX - 24}px, ${e.clientY - 24}px)`;
+  });
+  document.querySelectorAll('a, button, .flip-event-card, .photo-card, .whatsapp-btn, .music-float, .floating-bless, .nav-dot').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursorRing.style.transform = `scale(1.5)`; cursorRing.style.borderColor = '#d9a7b0'; });
+    el.addEventListener('mouseleave', () => { cursorRing.style.transform = `scale(1)`; cursorRing.style.borderColor = '#b8a9c9'; });
+  });
+
+  // Flip cards
+  document.querySelectorAll('.flip-event-card').forEach(card => {
+    card.addEventListener('click', function() {
+      this.classList.toggle('rotate-card');
+      gsap.fromTo(this, { scale: 0.96 }, { duration: 0.3, scale: 1, ease: "back.out(1.2)" });
+    });
+  });
+
+  // Background slider
+  const bgImages = document.querySelectorAll('.bg-slider img');
+  let currentBg = 0;
+  setInterval(() => {
+    bgImages[currentBg].classList.remove('active');
+    currentBg = (currentBg + 1) % bgImages.length;
+    bgImages[currentBg].classList.add('active');
+  }, 5500);
+
+  // GSAP scroll animations
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".glass-card", { duration: 1, y: 60, opacity: 0, ease: "power2.out" });
+  gsap.from(".invitation-card", { scrollTrigger: { trigger: "#invitation", start: "top 80%" }, duration: 0.8, scale: 0.95, opacity: 0 });
+  gsap.from(".flip-event-card", { scrollTrigger: { trigger: "#events", start: "top 80%" }, duration: 0.6, x: -30, opacity: 0, stagger: 0.1 });
+  gsap.from(".video-wrapper", { scrollTrigger: { trigger: "#video", start: "top 85%" }, duration: 0.8, scale: 0.95, opacity: 0 });
+  gsap.from(".address-box", { scrollTrigger: { trigger: "#address", start: "top 85%" }, duration: 0.8, y: 40, opacity: 0 });
+  gsap.from(".whatsapp-rsvp", { scrollTrigger: { trigger: "#rsvp", start: "top 85%" }, duration: 0.8, y: 40, opacity: 0 });
+  gsap.from(".section-title", {
+    scrollTrigger: { trigger: ".section-title", start: "top 85%", toggleActions: "play none none reverse" },
+    duration: 0.8, y: 30, opacity: 0, stagger: 0.2, ease: "power2.out"
+  });
+
+  // Video mobile tap reveal
+  const videoContainer = document.getElementById('videoBlurContainer');
+  if (videoContainer) {
+    videoContainer.addEventListener('click', (e) => {
+      if (e.target.tagName === 'VIDEO') return;
+      videoContainer.classList.toggle('revealed-mobile');
+    });
+    const style = document.createElement('style');
+    style.textContent = `
+      .video-blur-container.revealed-mobile video {
+        filter: blur(0) !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  // WhatsApp RSVP
+  const sendBtn = document.getElementById('sendWABtn');
+  const statusDiv = document.getElementById('statusResponse');
+  const recipientNumbers = ["+919146630812", "+918080589942"];
+  sendBtn.addEventListener('click', () => {
+    const name = document.getElementById('guestFullName').value.trim();
+    const attendance = document.getElementById('attendOption').value;
+    const wish = document.getElementById('wishesMsg').value.trim();
+    if (!name) {
+      statusDiv.innerHTML = "<i class='fas fa-exclamation-circle'></i> ❤️ Please enter your name!";
+      statusDiv.style.color = "#ffb7c5";
+      setTimeout(() => statusDiv.innerHTML = "", 3000);
+      return;
+    }
+    let message = `🌟 *ROYAL WEDDING BLESSING - GAURAV & DAMINI* 🌟\n👑 *Guest:* ${name}\n✨ *Response:* ${attendance}\n💌 *Wishes:* ${wish || "Wishing you a lifetime of love and joy! 🕊️"}\n\n🙏 Warm regards, ${name} ❤️`;
+    const encoded = encodeURIComponent(message);
+    let delay = 0;
+    recipientNumbers.forEach(num => {
+      setTimeout(() => { window.open(`https://wa.me/${num}?text=${encoded}`, '_blank'); }, delay);
+      delay += 500;
+    });
+    statusDiv.innerHTML = `<i class="fab fa-whatsapp"></i> ✨ Blessings sent to all organizers! 🙏✨`;
+    statusDiv.style.color = "#d9a7b0";
+    setTimeout(() => statusDiv.innerHTML = "", 4000);
+    if (navigator.vibrate) navigator.vibrate(100);
+  });
+
+  // Floating Blessings Modal
+  const blessBtn = document.createElement('div');
+  blessBtn.className = 'floating-bless';
+  blessBtn.innerHTML = '<i class="fas fa-crown"></i> Blessings';
+  document.body.appendChild(blessBtn);
+  blessBtn.addEventListener('click', () => {
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.95);backdrop-filter:blur(20px);padding:2rem;border-radius:2rem;border:1px solid #b8a9c9;z-index:10001;text-align:center;max-width:90%;';
+    modal.innerHTML = `<i class="fas fa-crown" style="font-size:2.5rem;color:#d9a7b0;"></i><h3 style="margin:1rem 0;font-family:Great Vibes;font-size:1.8rem;">Sacred Blessings</h3><p>"May your journey be filled with floating hearts and eternal love."</p><button id="closeModal" style="margin-top:1.5rem;background:#d9a7b0;border:none;padding:0.5rem 1.5rem;border-radius:40px;cursor:pointer;color:#2d2640;">Close ✨</button>`;
+    document.body.appendChild(modal);
+    document.getElementById('closeModal').addEventListener('click', () => modal.remove());
+  });
+
+  // Navigation dots
+  const sections = ['home', 'invitation', 'events', 'gallery', 'video', 'address', 'rsvp'];
+  const navDots = document.querySelectorAll('.nav-dot');
+  navDots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => document.getElementById(sections[idx]).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  });
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const rect = document.getElementById(section).getBoundingClientRect();
+      if (rect.top <= 300 && rect.bottom >= 300) current = section;
+    });
+    navDots.forEach((dot, idx) => {
+      if (sections[idx] === current) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+  });
+
+  // Countdown timer
+  const weddingDay = new Date(2026, 3, 29, 11, 0, 0).getTime();
+  function updateTimer() {
+    const now = new Date().getTime();
+    const diff = weddingDay - now;
+    if (diff < 0) return;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (86400000)) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    const timerDiv = document.querySelector('.date-chip');
+    if (timerDiv && !timerDiv.querySelector('.countdown-timer')) {
+      const span = document.createElement('span');
+      span.className = 'countdown-timer';
+      span.style.marginLeft = '12px';
+      timerDiv.appendChild(span);
+    }
+    const countSpan = document.querySelector('.countdown-timer');
+    if (countSpan) countSpan.innerHTML = `⏰ ${days}d ${hours}h ${mins}m ${secs}s`;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
